@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nails adriana </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+
+     <div class="logo">
+        <h1>Nails adriana</h1>
+     </div>
+
+     <nav>
+        
+       <a href="index.html">Inicio</a>
+       <a href="">servicios</a>
+        
+     </nav>
+
+    </header>
+   <section class="hero"></section>
+  
+    <form  class="Reservar-box">
+        
+        <h1>Reserva tu cita</h1>
+        <br>
+        <label class="sub">¿Que deseas hacerte?</label>
+        <select id="servicio">
+            <option>Selecciona</option>
+            <option> Solo manos</option>
+            <option>Solo pies</option>
+            <option>Manos y Pies</option>
+        </select>
+        <br>
+        <label >Servicios</label>
+        <br>
+        <label>Para manos:</label>
+        <select id="manos">
+            <option >Semipermanete</option>
+            <option >Uñas Acrilicas</option>
+            <option >Uñas en gel</option>
+            <option >Polygel</option>
+            <option >Kapping</option>
+            <option >Press on personalizadas</option>
+            <option >Manicure Tradicional</option>
+            <option >Manicule Spa</option>
+            <option >Ninguna</option>
+        </select>
+        <label >Para pies:</label>
+        <select id="pies">
+            <option >Pedicure Tradicional</option>
+            <option >Pedicure spa</option>
+            <option >Semipermanete</option>
+            <option >Ninguna</option>
+            
+        </select>
+        <br><br>
+        <label  >Fecha</label>
+        <input type="date" id="Fecha">
+        <br><br>
+        <label >Hora</label>
+        <input type="time"  id="Hora">
+
+       <button type="button" onclick="enviarWhatsApp()">Reservar</button>
+        <script>
+         function enviarWhatsApp(){
+
+         let servicio = document.getElementById("servicio").value;
+         let Fecha = document.getElementById("Fecha").value;
+         let Hora = document.getElementById("Hora").value;
+         let manos = document.getElementById("manos").value;
+         let pies = document.getElementById("pies").value;
+         let mensaje = "Hola, quiero reservar una cita:%0A" +
+              "Deseo hacerme: " + servicio + "%0A" +
+              "Manos: " + manos + "%0A" +
+              "Pies: " + pies + "%0A" +
+              "Fecha: " + Fecha + "%0A" +
+              "Hora: " + Hora;
+
+         let numero = "573245193371"; // 👈 TU NÚMERO (sin +)
+
+         let url = "https://wa.me/" + numero+ "?text=" + mensaje;
+
+
+          
+           
+
+            window.open(url, "_blank");
+         }
+        </script>
+
+
+    </form>
+  
+    
+   
+
+
+</body>
+</html>
